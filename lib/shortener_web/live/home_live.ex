@@ -16,7 +16,7 @@ defmodule ShortenerWeb.HomeLive do
      |> assign(:urls, urls)
      |> assign(:short_url, nil)
      |> assign(:copied, false)
-     |> assign(:form, to_form(%{"url" => ""}))}
+     |> assign(:url_input, "")}
   end
 
   @impl true
@@ -29,7 +29,7 @@ defmodule ShortenerWeb.HomeLive do
          socket
          |> assign(:short_url, short_url)
          |> assign(:copied, false)
-         |> assign(:form, to_form(%{"url" => ""}))}
+         |> assign(:url_input, "")}
 
       {:error, changeset} ->
         error =
@@ -40,7 +40,7 @@ defmodule ShortenerWeb.HomeLive do
         {:noreply,
          socket
          |> put_flash(:error, error)
-         |> assign(:form, to_form(%{"url" => url}))}
+         |> assign(:url_input, url)}
     end
   end
 
