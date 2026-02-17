@@ -1,0 +1,78 @@
+<div class="mx-auto max-w-2xl py-10 px-4">
+  <h1 class="text-4xl font-bold text-center mb-8 bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+    URL Shortener
+  </h1>
+
+  <.flash_group flash={@flash} />
+
+  <form phx-submit="shorten" class="flex gap-2 mb-6">
+    <input
+      type="text"
+      name="url"
+      value={@form["url"].value}
+      placeholder="Cole sua URL aqui..."
+      class="flex-1 px-4 py-3 bg-slate-800 border border-slate-600 rounded-lg text-slate-200 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+    />
+    <button
+      type="submit"
+      class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg font-medium transition-colors"
+    >
+      Encurtar
+    </button>
+  </form>
+
+  <%= if @short_url do %>
+    <div class="flex items-center gap-2 p-4 bg-slate-800 border border-slate-600 rounded-lg mb-8">
+      <a href={@short_url} target="_blank" class="text-indigo-400 flex-1 break-all">
+        {@short_url}
+      </a>
+      <button
+        id="copy-btn"
+        phx-hook="Clipboard"
+        data-clipboard-text={@short_url}
+        class="px-4 py-2 bg-slate-600 hover:bg-slate-500 text-slate-200 rounded-md text-sm whitespace-nowrap transition-colors"
+      >
+        <%= if @copied, do: "Copiado!", else: "Copiar" %>
+      </button>
+    </div>
+  <% end %>
+
+  <%= if @urls != [] do %>
+    <table class="w-full">
+      <thead>
+        <tr>
+          <th class="text-left p-3 border-b-2 border-slate-600 text-slate-400 text-sm uppercase tracking-wider">
+            URL Original
+          </th>
+          <th class="text-left p-3 border-b-2 border-slate-600 text-slate-400 text-sm uppercase tracking-wider">
+            Curta
+          </th>
+          <th class="text-center p-3 border-b-2 border-slate-600 text-slate-400 text-sm uppercase tracking-wider">
+            Cliques
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= for url <- @urls do %>
+          <tr>
+            <td class="p-3 border-b border-slate-800 text-sm max-w-[250px] truncate" title={url.original_url}>
+              <a href={url.original_url} target="_blank" class="text-indigo-400 hover:underline">
+                {url.original_url}
+              </a>
+            </td>
+            <td class="p-3 border-b border-slate-800 text-sm">
+              <a href={"#{ShortenerWeb.Endpoint.url()}/#{url.short_code}"} target="_blank" class="text-indigo-400 hover:underline">
+                {url.short_code}
+              </a>
+            </td>
+            <td class="p-3 border-b border-slate-800 text-sm text-center tabular-nums">
+              {url.clicks}
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="text-center py-8 text-slate-500">Nenhuma URL encurtada ainda.</p>
+  <% end %>
+</div>

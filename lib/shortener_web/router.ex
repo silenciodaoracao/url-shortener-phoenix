@@ -17,7 +17,7 @@ defmodule ShortenerWeb.Router do
   scope "/", ShortenerWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", HomeLive
   end
 
   # Other scopes may use custom stacks.
@@ -40,5 +40,9 @@ defmodule ShortenerWeb.Router do
       live_dashboard "/dashboard", metrics: ShortenerWeb.Telemetry
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
+  end
+
+  scope "/", ShortenerWeb do
+    get "/:code", RedirectController, :show
   end
 end
